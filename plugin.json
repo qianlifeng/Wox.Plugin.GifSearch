@@ -1,0 +1,90 @@
+{
+  "Id": "a8c4e2b1-6d3f-4a19-9e7c-2b5f0d8a1c63",
+  "Name": "i18n:plugin_name",
+  "Author": "qianlifeng",
+  "Version": "3.0.0",
+  "MinWoxVersion": "2.5.2",
+  "Description": "i18n:plugin_description",
+  "Icon": "relative:images/app.png",
+  "TriggerKeywords": ["gif"],
+  "Runtime": "WASM",
+  "Website": "https://github.com/qianlifeng/Wox.Plugin.GifSearch",
+  "Entry": "wox_plugin_gifsearch.wasm",
+  "SupportedOS": ["windows", "linux", "darwin"],
+  "Lifecycle": { "Mode": "on_demand" },
+  "Permissions": {
+    "Network": [
+      "api.giphy.com",
+      "*.giphy.com",
+      "api.thefinergifs.club",
+      "media.thefinergifs.club"
+    ],
+    "Capabilities": ["clipboard_write"]
+  },
+  "Commands": [{ "Command": "fav", "Description": "i18n:cmd.fav" }],
+  "Features": [
+    { "Name": "debounce", "Params": { "IntervalMs": "350" } },
+    { "Name": "ignoreAutoScore", "Params": {} }
+  ],
+  "SettingDefinitions": [
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "default_source",
+        "Label": "i18n:setting.default_source",
+        "DefaultValue": "giphy",
+        "Options": [
+          { "Label": "i18n:source.giphy", "Value": "giphy" },
+          { "Label": "i18n:source.clips", "Value": "clips" },
+          { "Label": "i18n:source.finer", "Value": "finer" }
+        ]
+      }
+    }
+  ],
+  "I18n": {
+    "en_US": {
+      "plugin_name": "Gif Search",
+      "plugin_description": "Search animated GIFs from GIPHY and The Finer Gifs Club",
+      "cmd.fav": "Browse favorite GIFs",
+      "setting.default_source": "Default source",
+      "source.giphy": "GIPHY GIFs",
+      "source.clips": "GIPHY Clips",
+      "source.finer": "Finer Gifs Club",
+      "source.fav": "Favorites",
+      "hint.search": "Type a keyword to search GIFs",
+      "hint.trending": "Trending GIFs",
+      "hint.fav_empty": "No favorite GIFs yet",
+      "hint.none": "No matching GIFs",
+      "hint.fetch": "Failed to load GIFs",
+      "hint.finer_empty": "Finer Gifs Club needs a search keyword",
+      "label.source": "Source",
+      "label.size": "Size",
+      "action.copy_file": "Copy GIF image to clipboard",
+      "action.copy_url": "Copy GIF link",
+      "action.fav_add": "Add to favorites",
+      "action.fav_remove": "Remove from favorites"
+    },
+    "zh_CN": {
+      "plugin_name": "GIF 搜索",
+      "plugin_description": "从 GIPHY 和 The Finer Gifs Club 搜索 GIF 动图",
+      "cmd.fav": "浏览收藏的动图",
+      "setting.default_source": "默认来源",
+      "source.giphy": "GIPHY 动图",
+      "source.clips": "GIPHY Clips",
+      "source.finer": "Finer Gifs Club",
+      "source.fav": "收藏",
+      "hint.search": "输入关键词搜索动图",
+      "hint.trending": "热门动图",
+      "hint.fav_empty": "还没有收藏的动图",
+      "hint.none": "没有匹配的动图",
+      "hint.fetch": "加载动图失败",
+      "hint.finer_empty": "Finer Gifs Club 需要输入搜索关键词",
+      "label.source": "来源",
+      "label.size": "尺寸",
+      "action.copy_file": "复制 GIF 图片到剪切板",
+      "action.copy_url": "复制 GIF 链接",
+      "action.fav_add": "加入收藏",
+      "action.fav_remove": "取消收藏"
+    }
+  }
+}
