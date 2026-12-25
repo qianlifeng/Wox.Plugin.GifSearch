@@ -167,7 +167,7 @@ fn row_icon(source: &str) -> WoxImage {
         "giphy" | "clips" => WoxImage::svg(GIPHY_ROW_ICON_SVG),
         "finer" => WoxImage::svg(FINER_ROW_ICON_SVG),
         "fav" => WoxImage::svg(FAV_ROW_ICON_SVG),
-        _ => WoxImage::relative_path("images/app.png"),
+        _ => WoxImage::relative_path("images/app.svg"),
     }
 }
 
